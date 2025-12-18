@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>{{ mode }} - Arua Housing</title>
+</head>
+<body>
+    <nav>
+        <h1>Arua Housing</h1>
+        <div><a href="/">Back to Home</a></div>
+    </nav>
+
+    <div class="container" style="max-width: 400px; margin-top: 50px;">
+        <div class="card">
+            <h2>{{ mode }}</h2>
+            <form method="POST">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Enter username" required>
+
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter password" required>
+
+                <button type="submit" style="width: 100%;">{{ mode }}</button>
+            </form>
+            <p style="margin-top: 15px; font-size: 0.9em;">
+                {% if mode == 'Login' %}
+                Don't have an account? <a href="/register">Register here</a>
+                {% else %}
+                Already have an account? <a href="/login">Login here</a>
+                {% endif %}
+            </p>
+        </div>
+    </div>
+</body>
+</html>

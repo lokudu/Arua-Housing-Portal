@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Upload - Arua Housing</title>
+</head>
+<body>
+    <nav><h1>Arua Housing</h1><a href="/" style="color:white">Back</a></nav>
+    <div class="container" style="max-width: 500px;">
+        <div class="card">
+            <h2>List Your Property</h2>
+            <form method="POST" enctype="multipart/form-data">
+                <label>Title</label>
+                <input type="text" name="title" placeholder="e.g. Skyline Hostel" required>
+
+                <label>Property Type</label>
+                <select name="type">
+                    <option value="Hostel">Hostel</option>
+                    <option value="Hotel">Hotel</option>
+                    <option value="Apartment">Apartment</option>
+                    <option value="Bedsitter">Bedsitter</option>
+                    <option value="Guest House">Guest House</option>
+                    <option value="Commercial">Commercial</option>
+                    <option value="Land">Land</option>
+                </select>
+
+                <label>Location</label>
+                <input type="text" name="location" placeholder="e.g. Arua Central" required>
+
+                <label>Price (UGX)</label>
+                <input type="number" name="price" required>
+
+                <label>Contact Info</label>
+                <input type="text" name="contact" placeholder="Phone or WhatsApp" required>
+
+                <label>Upload Image</label>
+                <input type="file" name="image">
+
+                <button type="submit">Publish Listing</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

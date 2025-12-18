@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Welcome to Arua Housing Portal</title>
+</head>
+<body>
+    <nav>
+        <h1>Arua Housing</h1>
+        <div>
+            <a href="/">Home</a>
+            {% if session['user_id'] %}
+                <a href="/upload">Post Property</a>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Your Gateway to Living in the West Nile</h1>
+            <p>Connecting property owners and seekers in Arua City.</p>
+            <input type="text" id="search" onkeyup="searchFn()" placeholder="Search Hostels, Hotels, or Apartments...">
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section class="info-section">
+            <div class="info-card">
+                <h2>About Arua Housing Portal</h2>
+                <p>We are a dedicated digital real estate marketplace specifically designed for Arua. Our mission is to digitize the house-hunting process, making it safer, faster, and more transparent for students, workers, and tourists.</p>
+            </div>
+        </section>
+
+        <hr>
+
+        <h2>Recommended for You</h2>
+        <div class="grid">
+            {% for p in recs %}
+            <div class="card rec">
+                <img src="{{ url_for('static', filename='uploads/' + p.image_filename) }}" class="p-img">
+                <span class="tag">Recommended</span>
+                <h3>{{ p.title }}</h3>
+                <p>📍 {{ p.location }}</p>
+                <p class="price">UGX {{ p.price }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <hr>
+
+        <h2>Available Properties</h2>
+        <div class="grid" id="mainGrid">
+            {% for p in properties %}
+            <div class="card item">
+                <img src="{{ url_for('static', filename='uploads/' + p.image_filename) }}" class="p-img">
+                <span class="type-badge">{{ p.type }}</span>
+                <h3>{{ p.title }}</h3>
+                <p>📍 {{ p.location }}</p>
+                <p class="price">UGX {{ p.price }}</p>
+                <p class="contact">📞 {{ p.contact }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <hr>
+
+        <section class="life-in-arua">
+            <h2>Life in Arua City</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>🎓 Education Hub</h3>
+                    <p>Home to Muni University and several colleges, Arua is perfect for students looking for modern hostels.</p>
+                </div>
+                <div class="card">
+                    <h3>🌍 Strategic Location</h3>
+                    <p>As a gateway to DRC and South Sudan, Arua is a bustling commercial center with high-demand hotels and rentals.</p>
+                </div>
+                <div class="card">
+                    <h3>🍲 Vibrant Culture</h3>
+                    <p>Experience the local cuisine, the famous "Arua Hill" sunset views, and the warm hospitality of the West Nile.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Arua Housing Portal | Designed for Community Growth</p>
+    </footer>
+
+    <script>
+        function searchFn() {
+            let filter = document.getElementById('search').value.toLowerCase();
+            let items = document.getElementsByClassName('item');
+            for (let i of items) {
+                i.style.display = i.innerText.toLowerCase().includes(filter) ? "" : "none";
+            }
+        }
+    </script>
+</body>
+</html>
